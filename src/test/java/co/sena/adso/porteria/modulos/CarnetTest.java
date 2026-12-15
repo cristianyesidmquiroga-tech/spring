@@ -15,7 +15,7 @@ import co.sena.adso.porteria.repository.FichaRepository;
 import co.sena.adso.porteria.service.CarnetService;
 import co.sena.adso.porteria.service.CodigoBarrasService;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -137,13 +137,13 @@ class CarnetTest extends PruebaIntegracion {
     void losCamposDeclaradosMandanSobreElReparto() throws Exception {
         Sesion persona = entrar("persona@sena.edu.co", "Aprendiz", "1",
                 u -> u.setNombre("Juan Carlos Pérez Gómez"));
-        assertThat(verCarnet(persona).get("nombres").asText()).isEqualTo("Juan Carlos");
+        assertThat(verCarnet(persona).get("nombres").asString()).isEqualTo("Juan Carlos");
 
         mvc.perform(conJson(persona, put("/api/perfil"), Map.of("nombres", "Juan", "apellidos", "Carlos Pérez Gómez")))
                 .andExpect(status().isOk());
         JsonNode datos = verCarnet(persona);
-        assertThat(datos.get("nombres").asText()).isEqualTo("Juan");
-        assertThat(datos.get("apellidos").asText()).isEqualTo("Carlos Pérez Gómez");
+        assertThat(datos.get("nombres").asString()).isEqualTo("Juan");
+        assertThat(datos.get("apellidos").asString()).isEqualTo("Carlos Pérez Gómez");
     }
 
     @Test
@@ -158,13 +158,13 @@ class CarnetTest extends PruebaIntegracion {
     @Test
     void elCarnetMuestraTipoYNumero() throws Exception {
         Sesion persona = entrar("persona@sena.edu.co", "Aprendiz", "1098765432", u -> u.setTipoDocumento("TI"));
-        assertThat(verCarnet(persona).get("documento").asText()).isEqualTo("T.I. 1098765432");
+        assertThat(verCarnet(persona).get("documento").asString()).isEqualTo("T.I. 1098765432");
     }
 
     @Test
     void sinDocumentoNoInventaNada() throws Exception {
         Sesion persona = entrar("persona@sena.edu.co", "Aprendiz", null, u -> { });
-        assertThat(verCarnet(persona).get("documento").asText()).isEmpty();
+        assertThat(verCarnet(persona).get("documento").asString()).isEmpty();
     }
 
     @Test
@@ -173,15 +173,15 @@ class CarnetTest extends PruebaIntegracion {
                 u -> u.asignarFicha(fichaRepository.findByNumero("2977385").orElseThrow()));
         JsonNode datos = verCarnet(persona);
 
-        assertThat(datos.get("perfil").asText()).isEqualTo("APRENDIZ");
-        assertThat(datos.get("nombres").asText()).isEqualTo("María José");
-        assertThat(datos.get("apellidos").asText()).isEqualTo("De La Cruz");
-        assertThat(datos.get("documento").asText()).isEqualTo("C.C. 1098765432");
-        assertThat(datos.get("ficha").asText()).isEqualTo("2977385");
-        assertThat(datos.get("fechaFinalizacion").asText()).isEqualTo("30/06/2027");
-        assertThat(datos.get("programa").asText()).isEqualTo("Análisis y Desarrollo de Software");
-        assertThat(datos.get("aseguradora").asText()).isEqualTo("Aseguradora Aurora");
-        assertThat(datos.get("poliza").asText()).isEqualTo("100603");
+        assertThat(datos.get("perfil").asString()).isEqualTo("APRENDIZ");
+        assertThat(datos.get("nombres").asString()).isEqualTo("María José");
+        assertThat(datos.get("apellidos").asString()).isEqualTo("De La Cruz");
+        assertThat(datos.get("documento").asString()).isEqualTo("C.C. 1098765432");
+        assertThat(datos.get("ficha").asString()).isEqualTo("2977385");
+        assertThat(datos.get("fechaFinalizacion").asString()).isEqualTo("30/06/2027");
+        assertThat(datos.get("programa").asString()).isEqualTo("Análisis y Desarrollo de Software");
+        assertThat(datos.get("aseguradora").asString()).isEqualTo("Aseguradora Aurora");
+        assertThat(datos.get("poliza").asString()).isEqualTo("100603");
     }
 
     @ParameterizedTest(name = "{0}")
@@ -189,11 +189,11 @@ class CarnetTest extends PruebaIntegracion {
     void losDemasPerfilesNoLlevanFichaNiPoliza(String cargo, String perfil) throws Exception {
         JsonNode datos = verCarnet(preparar(cargo, u -> { }));
 
-        assertThat(datos.get("perfil").asText()).isEqualTo(perfil);
-        assertThat(datos.get("documento").asText()).isEqualTo("C.C. 1098765432");
-        assertThat(datos.get("tipoSangre").asText()).isEqualTo("O+");
+        assertThat(datos.get("perfil").asString()).isEqualTo(perfil);
+        assertThat(datos.get("documento").asString()).isEqualTo("C.C. 1098765432");
+        assertThat(datos.get("tipoSangre").asString()).isEqualTo("O+");
         assertThat(datos.get("ficha").isNull()).isTrue();
-        assertThat(datos.get("fechaFinalizacion").asText()).isEmpty();
+        assertThat(datos.get("fechaFinalizacion").asString()).isEmpty();
         assertThat(datos.get("aseguradora").isNull()).isTrue();
         assertThat(datos.get("poliza").isNull()).isTrue();
     }
@@ -202,8 +202,8 @@ class CarnetTest extends PruebaIntegracion {
     void todosLosPerfilesLlevanCodigoDeBarras() throws Exception {
         JsonNode datos = verCarnet(preparar("Instructor", u -> { }));
         assertThat(datos.get("activo").asBoolean()).isTrue();
-        assertThat(datos.get("codigoBarras").asText()).isEqualTo("1098765432");
-        assertThat(datos.get("codigoBarrasSvg").asText()).startsWith("<svg");
+        assertThat(datos.get("codigoBarras").asString()).isEqualTo("1098765432");
+        assertThat(datos.get("codigoBarrasSvg").asString()).startsWith("<svg");
     }
 
     @Test
@@ -234,8 +234,8 @@ class CarnetTest extends PruebaIntegracion {
     @Test
     void estanDisponiblesEnTodasLasPlantillas() throws Exception {
         JsonNode datos = verCarnet(entrar("persona@sena.edu.co", "Aprendiz", "1010", u -> { }));
-        assertThat(datos.get("regional").asText()).isEqualTo("Regional Santander");
-        assertThat(datos.get("centro").asText()).isEqualTo("Centro de Gestión Agroempresarial del Oriente");
+        assertThat(datos.get("regional").asString()).isEqualTo("Regional Santander");
+        assertThat(datos.get("centro").asString()).isEqualTo("Centro de Gestión Agroempresarial del Oriente");
     }
 
     @Test

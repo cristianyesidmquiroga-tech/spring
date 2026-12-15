@@ -10,7 +10,7 @@ import co.sena.adso.porteria.entity.Usuario;
 import co.sena.adso.porteria.service.CaptchaService;
 import co.sena.adso.porteria.soporte.Perfil;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Base64;
@@ -94,7 +94,7 @@ class LimitesTest extends PruebaIntegracion {
             }
         }
         assertThat(respuesta.getResponse().getStatus()).isEqualTo(429);
-        String mensaje = leer(respuesta).get("mensaje").asText().toLowerCase();
+        String mensaje = leer(respuesta).get("mensaje").asString().toLowerCase();
         assertThat(mensaje).contains("demasiadas peticiones").contains("minuto");
         assertThat(respuesta.getResponse().getHeader("Retry-After")).isNotBlank();
     }
@@ -165,12 +165,12 @@ class LimitesTest extends PruebaIntegracion {
 
     // Resuelve la prueba de trabajo como lo haría el navegador
     private String resolver(JsonNode desafio) throws Exception {
-        String salt = desafio.get("salt").asText();
+        String salt = desafio.get("salt").asString();
         for (int numero = 0; numero <= desafio.get("maxNumber").asInt(); numero++) {
-            if (CaptchaService.sha256(salt + numero).equals(desafio.get("challenge").asText())) {
+            if (CaptchaService.sha256(salt + numero).equals(desafio.get("challenge").asString())) {
                 return Base64.getEncoder().encodeToString(aJson(Map.of("algorithm", "SHA-256",
-                        "challenge", desafio.get("challenge").asText(), "number", numero, "salt", salt,
-                        "signature", desafio.get("signature").asText())).getBytes(StandardCharsets.UTF_8));
+                        "challenge", desafio.get("challenge").asString(), "number", numero, "salt", salt,
+                        "signature", desafio.get("signature").asString())).getBytes(StandardCharsets.UTF_8));
             }
         }
         throw new AssertionError("El desafío no tiene solución");
@@ -255,6 +255,6 @@ class LimitesTest extends PruebaIntegracion {
         encenderDesafio();
         JsonNode desafio = desafio();
         assertThat(desafio.get("activo").asBoolean()).isTrue();
-        assertThat(desafio.get("challenge").asText()).hasSize(64);
+        assertThat(desafio.get("challenge").asString()).hasSize(64);
     }
 }

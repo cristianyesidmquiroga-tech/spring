@@ -137,7 +137,7 @@ class DocumentosTest extends PruebaIntegracion {
         crearUsuario("beto@sena.edu.co", "1098765432");
         Usuario ana = sinDocumento("ana@sena.edu.co");
         mvc.perform(conJson(entrar(ana), put("/api/perfil"), Map.of("documento", "1098765432", "tipoDocumento", "CC")))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.mensaje", Matchers.containsString("ya está registrado")));
     }
 

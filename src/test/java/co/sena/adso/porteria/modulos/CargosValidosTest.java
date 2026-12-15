@@ -16,19 +16,19 @@ import co.sena.adso.porteria.service.CodigoBarrasService;
 import co.sena.adso.porteria.service.CorreoService;
 import co.sena.adso.porteria.soporte.Excel;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 // Portería 2: tests/modulos/test_cargos_validos.py
 class CargosValidosTest extends PruebaIntegracion {
 
     // Como el monkeypatch de enviar_correo: cuenta los correos sin enviarlos
-    @MockBean
+    @MockitoBean
     private CorreoService correoService;
 
     private static final Map<String, String> NUEVOS_CARGOS = new LinkedHashMap<>();
@@ -68,7 +68,7 @@ class CargosValidosTest extends PruebaIntegracion {
         Sesion admin = iniciarSesionAdmin();
         JsonNode catalogos = leer(mvc.perform(con(admin, get("/api/catalogos"))).andExpect(status().isOk()).andReturn());
         List<String> cargos = new ArrayList<>();
-        catalogos.get("cargos").forEach(c -> cargos.add(c.asText()));
+        catalogos.get("cargos").forEach(c -> cargos.add(c.asString()));
         assertThat(cargos).containsAll(NUEVOS_CARGOS.keySet());
     }
 
@@ -131,7 +131,7 @@ class CargosValidosTest extends PruebaIntegracion {
 
         assertThat(detalles.get("creados").asInt()).isEqualTo(5);
         List<String> avisos = new ArrayList<>();
-        detalles.get("errores").forEach(a -> avisos.add(a.asText().toLowerCase()));
+        detalles.get("errores").forEach(a -> avisos.add(a.asString().toLowerCase()));
         assertThat(avisos).anyMatch(a -> a.contains("cargo") && a.contains("no válido"));
         NUEVOS_CARGOS.keySet().forEach(cargo -> assertThat(usuarioRepository.findByCargoInOrderByNombre(List.of(cargo))).isNotEmpty());
         assertThat(porCorreo("no-valido@sena.edu.co").getCargo()).isEqualTo("Aprendiz");

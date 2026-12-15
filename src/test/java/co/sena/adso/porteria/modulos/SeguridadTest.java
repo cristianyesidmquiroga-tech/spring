@@ -14,7 +14,7 @@ import co.sena.adso.porteria.service.CuentaService;
 import co.sena.adso.porteria.service.JwtService;
 import co.sena.adso.porteria.soporte.Perfil;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -48,7 +48,7 @@ class SeguridadTest extends PruebaIntegracion {
         JsonNode pagina = leer(mvc.perform(con(celador, get("/api/porteria/panel/accesos")
                 .param("desde", desde).param("hasta", hasta))).andExpect(status().isOk()).andReturn());
         List<String> fechas = new ArrayList<>();
-        pagina.get("content").forEach(fila -> fechas.add(fila.get("fecha").asText()));
+        pagina.get("content").forEach(fila -> fechas.add(fila.get("fecha").asString()));
         return fechas;
     }
 
@@ -116,7 +116,7 @@ class SeguridadTest extends PruebaIntegracion {
         Sesion aprendiz = entrarComo(Perfil.APRENDIZ);
         String nombre = leer(mvc.perform(conJson(aprendiz, post("/api/equipos"),
                         Map.of("nombre", "<script>alert(1)</script>hola", "tipo", "Portátil")))
-                .andExpect(status().isCreated()).andReturn()).get("nombre").asText();
+                .andExpect(status().isCreated()).andReturn()).get("nombre").asString();
         assertThat(nombre).doesNotContain("<script>");
     }
 

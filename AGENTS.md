@@ -1,6 +1,6 @@
 # Reglas del repositorio
 
-API REST del sistema de control de acceso de un centro de formación: carnet digital, portería, asistencia a clase, mensajería y soporte. Spring Boot 3, Java 21, PostgreSQL y Flyway. El frontend está en `react` y la versión en Flask del mismo sistema en `porteria-2`.
+API REST del sistema de control de acceso de un centro de formación: carnet digital, portería, asistencia a clase, mensajería y soporte. Spring Boot 4, Java 21, PostgreSQL y Flyway. El frontend está en `react` y la versión en Flask del mismo sistema en `porteria-2`.
 
 ## Bases de datos (regla número uno, por encima de todas)
 

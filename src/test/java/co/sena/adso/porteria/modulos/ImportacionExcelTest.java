@@ -12,7 +12,7 @@ import co.sena.adso.porteria.service.CorreoService;
 import co.sena.adso.porteria.soporte.Excel;
 import co.sena.adso.porteria.soporte.Perfil;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -33,7 +33,7 @@ class ImportacionExcelTest extends PruebaIntegracion {
     private static final Pattern CLAVE_TEMPORAL = Pattern.compile("Contraseña temporal:</strong>\\s*(.+?)</p>");
 
     // Intercepta el correo de bienvenida: es el único sitio donde aparece la contraseña temporal
-    @MockBean
+    @MockitoBean
     private CorreoService correoService;
 
     @Autowired
@@ -69,7 +69,7 @@ class ImportacionExcelTest extends PruebaIntegracion {
 
     private List<String> errores(MvcResult r) throws Exception {
         List<String> lista = new ArrayList<>();
-        detalles(r).get("errores").forEach(e -> lista.add(e.asText().toLowerCase()));
+        detalles(r).get("errores").forEach(e -> lista.add(e.asString().toLowerCase()));
         return lista;
     }
 

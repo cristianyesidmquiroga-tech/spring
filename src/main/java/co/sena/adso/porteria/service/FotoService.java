@@ -21,7 +21,7 @@ import javax.imageio.stream.ImageInputStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.PathResource;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -73,7 +73,7 @@ public class FotoService {
     // La columna puede apuntar a un archivo ya borrado del disco: en ese caso no hay foto
     public Optional<Resource> buscar(Usuario usuario) {
         Path ruta = resolver(usuario.getFoto());
-        return ruta == null || !Files.isRegularFile(ruta) ? Optional.empty() : Optional.of(new PathResource(ruta));
+        return ruta == null || !Files.isRegularFile(ruta) ? Optional.empty() : Optional.of(new FileSystemResource(ruta));
     }
 
     public void borrar(String nombre) {

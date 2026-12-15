@@ -58,7 +58,7 @@ class RecuperacionTest extends PruebaIntegracion {
         pedirCodigo("ana@sena.edu.co");
         String codigo = porCorreo("ana@sena.edu.co").getCodigoRecuperacion();
         String permiso = leer(mvc.perform(post("/api/auth/recuperacion/verificar").contentType(MediaType.APPLICATION_JSON)
-                .content(aJson(Map.of("correo", "ana@sena.edu.co", "codigo", codigo)))).andReturn()).get("permiso").asText();
+                .content(aJson(Map.of("correo", "ana@sena.edu.co", "codigo", codigo)))).andReturn()).get("permiso").asString();
         mvc.perform(post("/api/auth/recuperacion/cambiar").contentType(MediaType.APPLICATION_JSON)
                 .content(aJson(Map.of("correo", "ana@sena.edu.co", "permiso", permiso, "password", "NuevaClave2026",
                         "confirmacion", "NuevaClave2026")))).andExpect(status().isOk());

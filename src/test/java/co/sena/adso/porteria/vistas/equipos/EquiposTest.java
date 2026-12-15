@@ -52,7 +52,7 @@ class EquiposTest extends PruebaIntegracion {
         for (int i = 0; i < 5; i++) {
             registrar(sesion, Map.of("nombre", "Equipo " + i)).andExpect(status().isCreated());
         }
-        registrar(sesion, Map.of("nombre", "Equipo 5")).andExpect(status().isUnprocessableEntity());
+        registrar(sesion, Map.of("nombre", "Equipo 5")).andExpect(status().isUnprocessableContent());
         assertThat(equiposDe(sesion)).isEqualTo(5);
     }
 
@@ -61,7 +61,7 @@ class EquiposTest extends PruebaIntegracion {
     void serialRepetidoSeRechaza() throws Exception {
         Sesion sesion = entrarComo(Perfil.APRENDIZ);
         registrar(sesion, Map.of("nombre", "A", "serial", "SN1"));
-        registrar(sesion, Map.of("nombre", "B", "serial", "SN1")).andExpect(status().isUnprocessableEntity());
+        registrar(sesion, Map.of("nombre", "B", "serial", "SN1")).andExpect(status().isUnprocessableContent());
     }
 
     @Test
