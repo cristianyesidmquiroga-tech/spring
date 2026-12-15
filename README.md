@@ -1,6 +1,6 @@
 # Portería SENA - API (Spring Boot)
 
-[![CI](https://github.com/cristianyesidmquiroga-tech/spring/actions/workflows/pruebas.yml/badge.svg?branch=main)](https://github.com/cristianyesidmquiroga-tech/spring/actions/workflows/pruebas.yml)
+[![CI](https://github.com/cristianyesidmquiroga-tech/spring/actions/workflows/pruebas.yml/badge.svg?event=pull_request)](https://github.com/cristianyesidmquiroga-tech/spring/actions/workflows/pruebas.yml)
 
 <details>
 <summary><b>Read this in English</b></summary>
@@ -9,7 +9,7 @@ REST API for a training center access control system: digital ID cards, gate con
 
 **At a glance**
 - 73 REST endpoints documented with OpenAPI (Swagger UI at `/swagger-ui.html`).
-- 7 Flyway migrations and 700+ JUnit 6 tests with Testcontainers and JaCoCo coverage, run on every push with GitHub Actions.
+- 7 Flyway migrations and 700+ JUnit 6 tests with Testcontainers and JaCoCo coverage, run on every pull request with GitHub Actions.
 - JWT authentication, permissions derived from role and position, email verification, password recovery, anti-bot challenge, rate limiting and an audit log.
 - Gate control endpoints for the scanner, visitor / vehicle / object passes, class attendance, email announcements and a support inbox.
 - Monthly Excel backup and bulk user import from Excel.
@@ -42,7 +42,7 @@ API REST del sistema de control de acceso de un centro de formación: carnet dig
 ## En resumen
 
 - 73 endpoints REST documentados con OpenAPI (Swagger en `/swagger-ui.html`).
-- 7 migraciones Flyway y más de 700 pruebas con JUnit 6, Testcontainers (PostgreSQL 16 desechable) y cobertura JaCoCo, ejecutadas en cada push con GitHub Actions.
+- 7 migraciones Flyway y más de 700 pruebas con JUnit 6, Testcontainers (PostgreSQL 16 desechable) y cobertura JaCoCo, ejecutadas en cada pull request con GitHub Actions.
 - Autenticación JWT, permisos según rol y cargo, verificación de correo, recuperación de contraseña, desafío anti-bot, límite de peticiones y registro de auditoría.
 - Portería con endpoints para el escáner, pases de visitantes, vehículos y objetos, asistencia a clase, comunicados por correo y bandeja de soporte.
 - Respaldo mensual en Excel, importación masiva de usuarios desde Excel y fotos de perfil recodificadas sin metadatos.
@@ -211,7 +211,7 @@ Aprobar o rechazar una foto deja un mensaje automático en el hilo de la persona
 
 Migradas una a una desde las pruebas pytest de Portería 2 a JUnit 6, con la misma división en carpetas
 (`modulos`, `roles`, `vistas`). La equivalencia completa está en `docs/PRUEBAS.md`. Necesitan Docker
-encendido (Testcontainers levanta un PostgreSQL 16 desechable) y GitHub Actions las corre en cada push.
+encendido (Testcontainers levanta un PostgreSQL 16 desechable) y GitHub Actions las corre en cada pull request.
 
 ```
 .\mvnw.cmd verify
