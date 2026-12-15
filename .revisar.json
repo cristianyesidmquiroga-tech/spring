@@ -1,0 +1,18 @@
+{
+  "ignorar": {
+    "raiz": [
+      {
+        "ruta": ".env.example",
+        "motivo": "Spring lee el .env de la raiz (spring.config.import) y la plantilla va a su lado, como dice estructura-spring"
+      },
+      {
+        "ruta": "nbactions.xml",
+        "motivo": "NetBeans solo lo lee junto al pom.xml; hace que Run y Debug usen spring-boot:run"
+      },
+      {
+        "ruta": ".gitleaksignore",
+        "motivo": "gitleaks solo lo lee en la raiz; guarda la huella del jwt.secret de src/test, que no es una clave real"
+      }
+    ]
+  }
+}
