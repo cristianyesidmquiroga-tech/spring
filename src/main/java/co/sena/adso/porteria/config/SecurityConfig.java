@@ -40,6 +40,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain cadenaSeguridad(HttpSecurity http) throws Exception {
+        // seguridad-ok: API sin estado; el JWT llega en la cabecera Authorization y no hay cookies que el navegador mande solo
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
