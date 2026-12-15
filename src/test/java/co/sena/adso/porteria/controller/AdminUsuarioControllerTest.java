@@ -18,8 +18,8 @@ import co.sena.adso.porteria.service.JwtService;
 import co.sena.adso.porteria.service.UsuarioAdminService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
@@ -35,13 +35,13 @@ class AdminUsuarioControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private UsuarioAdminService usuarioAdminService;
 
-    @MockBean
+    @MockitoBean
     private JwtService jwtService;
 
-    @MockBean
+    @MockitoBean
     private UsuarioRepository usuarioRepository;
 
     @Test
@@ -86,6 +86,6 @@ class AdminUsuarioControllerTest {
                 .when(usuarioAdminService).eliminar(eq(1L), any(AutorizacionRequestDTO.class));
         mockMvc.perform(delete("/api/admin/usuarios/1").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"autorizadoPor\":\"x\",\"motivo\":\"x\"}"))
-                .andExpect(status().isUnprocessableEntity());
+                .andExpect(status().isUnprocessableContent());
     }
 }

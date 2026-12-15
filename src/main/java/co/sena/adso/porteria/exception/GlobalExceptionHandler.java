@@ -93,7 +93,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponseDTO> reglaNegocio(BusinessException ex, HttpServletRequest req) {
-        return responder(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(), req, null, null);
+        return responder(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage(), req, null, null);
     }
 
     @ExceptionHandler(ConflictoException.class)

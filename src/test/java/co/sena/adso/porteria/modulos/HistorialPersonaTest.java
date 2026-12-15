@@ -10,7 +10,7 @@ import co.sena.adso.porteria.entity.Usuario;
 import co.sena.adso.porteria.service.HistorialService;
 import co.sena.adso.porteria.soporte.Perfil;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
@@ -36,7 +36,7 @@ class HistorialPersonaTest extends PruebaIntegracion {
     private static final LocalDate HOY = LocalDate.of(2026, 9, 1);
     private static final String FICHA = "2758899";
 
-    @MockBean
+    @MockitoBean
     private Clock reloj;
 
     private Sesion celador;
@@ -77,7 +77,7 @@ class HistorialPersonaTest extends PruebaIntegracion {
         Sesion aprendiz = entrarComo(Perfil.APRENDIZ, u -> u.setFicha(FICHA));
         crearUsuario("otro@sena.edu.co", "Aprendiz", Rol.USUARIO, "999999", u -> u.setFicha(FICHA));
         JsonNode cuerpo = consultar(aprendiz, "ficha", FICHA);
-        assertThat(cuerpo.get("personas").findValuesAsText("id")).containsExactly(id(aprendiz.usuario()));
+        assertThat(cuerpo.get("personas").findValuesAsString("id")).containsExactly(id(aprendiz.usuario()));
     }
 
     @Test
@@ -273,7 +273,7 @@ class HistorialPersonaTest extends PruebaIntegracion {
         JsonNode cuerpo = consultar(celador(), "usuarioId", id(ana), "usuarioId", id(luis),
                 "desde", "2026-08-03", "hasta", "2026-08-07");
         assertThat(textos(cuerpo.get("omitidas"))).containsExactly("Luis");
-        assertThat(cuerpo.get("personas").findValuesAsText("id")).containsExactly(id(ana));
+        assertThat(cuerpo.get("personas").findValuesAsString("id")).containsExactly(id(ana));
     }
 
     // --- Vista (en Spring es el contrato JSON que pinta el frontend) ---
@@ -294,7 +294,7 @@ class HistorialPersonaTest extends PruebaIntegracion {
         acceso(ana, "Salida", HOY.atTime(12, 0));
 
         JsonNode bloque = consultar(celador, "usuarioId", id(ana)).get("personas").get(0);
-        assertThat(bloque.get("nombre").asText()).isEqualTo("Ana Rodriguez");
+        assertThat(bloque.get("nombre").asString()).isEqualTo("Ana Rodriguez");
         assertThat(textos(bloque.get("movimientos").get(0).get("equipos"))).contains("Portatil Dell");
         assertThat(bloque.get("resumen").get("periodoEvaluadoInicio").isNull()).isFalse();
         assertThat(bloque.get("resumen").get("periodoEvaluadoFin").isNull()).isFalse();
@@ -324,7 +324,7 @@ class HistorialPersonaTest extends PruebaIntegracion {
         JsonNode resumen = consultar(celador, "usuarioId", id(ana), "desde", "2026-08-03", "hasta", "2026-08-21")
                 .get("personas").get(0).get("resumen");
         assertThat(resumen.get("diaMasFaltado").isNull()).isTrue();
-        assertThat(resumen.get("motivoSinDia").asText()).isEqualTo("empate");
+        assertThat(resumen.get("motivoSinDia").asString()).isEqualTo("empate");
         assertThat(resumen.get("diasEmpatados")).isNotEmpty();
     }
 
@@ -360,8 +360,8 @@ class HistorialPersonaTest extends PruebaIntegracion {
         Sesion celador = celador();
         JsonNode cuerpo = consultar(celador, "usuarioId", id(celador.usuario()),
                 "desde", "2026-08-30", "hasta", "2026-08-01");
-        assertThat(cuerpo.get("fechaInicio").asText()).isEqualTo("2026-08-01");
-        assertThat(cuerpo.get("fechaFin").asText()).isEqualTo("2026-08-30");
+        assertThat(cuerpo.get("fechaInicio").asString()).isEqualTo("2026-08-01");
+        assertThat(cuerpo.get("fechaFin").asString()).isEqualTo("2026-08-30");
     }
 
     // --- Ayudas ---
@@ -437,8 +437,8 @@ class HistorialPersonaTest extends PruebaIntegracion {
     }
 
     private static long diasDelRango(JsonNode cuerpo) {
-        return ChronoUnit.DAYS.between(LocalDate.parse(cuerpo.get("fechaInicio").asText()),
-                LocalDate.parse(cuerpo.get("fechaFin").asText())) + 1;
+        return ChronoUnit.DAYS.between(LocalDate.parse(cuerpo.get("fechaInicio").asString()),
+                LocalDate.parse(cuerpo.get("fechaFin").asString())) + 1;
     }
 
     private static String id(Usuario usuario) {
@@ -446,12 +446,12 @@ class HistorialPersonaTest extends PruebaIntegracion {
     }
 
     private static LocalDateTime momento(JsonNode valor) {
-        return LocalDateTime.parse(valor.asText());
+        return LocalDateTime.parse(valor.asString());
     }
 
     private static List<String> textos(JsonNode arreglo) {
         List<String> valores = new ArrayList<>();
-        arreglo.forEach(v -> valores.add(v.asText()));
+        arreglo.forEach(v -> valores.add(v.asString()));
         return valores;
     }
 

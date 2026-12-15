@@ -34,6 +34,6 @@ class GestionUsuariosTest extends PruebaRol {
     void noPuedeEliminarseASiMismo() throws Exception {
         Sesion sesion = sesion();
         mvc.perform(conJson(sesion, delete("/api/admin/usuarios/{id}", sesion.usuario().getId()), Map.of()))
-                .andExpect(status().isUnprocessableEntity());
+                .andExpect(status().isUnprocessableContent());
     }
 }

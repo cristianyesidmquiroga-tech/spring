@@ -20,7 +20,7 @@ import co.sena.adso.porteria.service.HistorialService;
 import co.sena.adso.porteria.service.HistorialService.Filtros;
 import co.sena.adso.porteria.soporte.Perfil;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.DayOfWeek;
@@ -32,7 +32,7 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 // Portería 2: tests/modulos/test_historial_persona.py
@@ -44,7 +44,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
     private static final LocalDate HOY = LocalDate.of(2026, 9, 1);
     private static final String FICHA = "2758899";
 
-    @MockBean
+    @MockitoBean
     private Clock reloj;
 
     private Sesion celador;
@@ -142,7 +142,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
         assertThat(resumen.get("diasEsperados").asInt()).isEqualTo(20);
         assertThat(resumen.get("diasFaltados").asInt()).isZero();
         assertThat(resumen.get("porcentajeAsistencia").asDouble()).isEqualTo(100.0);
-        assertThat(resumen.get("periodoEvaluadoInicio").asText()).isEqualTo("2026-08-03");
+        assertThat(resumen.get("periodoEvaluadoInicio").asString()).isEqualTo("2026-08-03");
         assertThat(textos(resumen.get("motivosVentana"))).contains("vinculacion");
     }
 
@@ -159,7 +159,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
         }
 
         JsonNode resumen = bloque(persona, LocalDate.of(2026, 8, 3), LocalDate.of(2026, 8, 31)).get("resumen");
-        assertThat(resumen.get("periodoEvaluadoFin").asText()).isEqualTo("2026-08-14");
+        assertThat(resumen.get("periodoEvaluadoFin").asString()).isEqualTo("2026-08-14");
         assertThat(resumen.get("diasEsperados").asInt()).isEqualTo(10);
         assertThat(resumen.get("diasFaltados").asInt()).isZero();
         assertThat(textos(resumen.get("motivosVentana"))).contains("fin_de_ficha");
@@ -201,7 +201,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
         assertThat(momento(movimiento.get("entrada")).toLocalDate()).isEqualTo(LocalDate.of(2026, 8, 2));
         assertThat(momento(movimiento.get("salida")).toLocalDate()).isEqualTo(lunes);
         assertThat(resumen.get("diasFueraDeComputo").asInt()).isEqualTo(1);
-        assertThat(resumen.get("periodoEvaluadoInicio").asText()).isEqualTo(lunes.toString());
+        assertThat(resumen.get("periodoEvaluadoInicio").asString()).isEqualTo(lunes.toString());
         assertThat(resumen.get("diasAsistidos").asInt()).isEqualTo(1);
         assertThat(resumen.get("diasFaltados").asInt()).isZero();
     }
@@ -256,7 +256,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
         assertThat(resumen.get("porcentajeAsistencia").asDouble()).isEqualTo(0.0);
         // La asistencia real no se oculta: sábado y domingo quedan fuera del cómputo
         assertThat(resumen.get("diasFueraDeComputo").asInt()).isEqualTo(2);
-        assertThat(bloque.get("movimientos").findValuesAsText("fecha")).containsExactly("2026-08-08", "2026-08-09");
+        assertThat(bloque.get("movimientos").findValuesAsString("fecha")).containsExactly("2026-08-08", "2026-08-09");
     }
 
     @Test
@@ -292,7 +292,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
         assertThat(resumen.get("faltasPorDia").get("Miércoles").asInt()).isEqualTo(3);
         assertThat(resumen.get("detalleDiasSemana").get("Lunes").get("oportunidades").asInt()).isEqualTo(4);
         assertThat(resumen.get("detalleDiasSemana").get("Miércoles").get("oportunidades").asInt()).isEqualTo(3);
-        assertThat(resumen.get("diaMasFaltado").asText()).isEqualTo("Miércoles");
+        assertThat(resumen.get("diaMasFaltado").asString()).isEqualTo("Miércoles");
     }
 
     @Test
@@ -303,7 +303,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
         JsonNode resumen = bloque(persona, LocalDate.of(2026, 8, 3), LocalDate.of(2026, 8, 21)).get("resumen");
         assertThat(resumen.get("diasFaltados").asInt()).isEqualTo(15);
         assertThat(resumen.get("diaMasFaltado").isNull()).isTrue();
-        assertThat(resumen.get("motivoSinDia").asText()).isEqualTo("empate");
+        assertThat(resumen.get("motivoSinDia").asString()).isEqualTo("empate");
         assertThat(resumen.get("diasEmpatados")).hasSize(5);
     }
 
@@ -331,7 +331,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
         JsonNode resumen = bloque(persona, LocalDate.of(2026, 8, 3), LocalDate.of(2026, 8, 7)).get("resumen");
         assertThat(resumen.get("diasFaltados").asInt()).isEqualTo(5);
         assertThat(resumen.get("diaMasFaltado").isNull()).isTrue();
-        assertThat(resumen.get("motivoSinDia").asText()).isEqualTo("datos_insuficientes");
+        assertThat(resumen.get("motivoSinDia").asString()).isEqualTo("datos_insuficientes");
     }
 
     @Test
@@ -345,7 +345,7 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
 
         JsonNode resumen = bloque(persona, LocalDate.of(2026, 8, 3), LocalDate.of(2026, 8, 21)).get("resumen");
         assertThat(resumen.get("diaMasFaltado").isNull()).isTrue();
-        assertThat(resumen.get("motivoSinDia").asText()).isEqualTo("sin_faltas");
+        assertThat(resumen.get("motivoSinDia").asString()).isEqualTo("sin_faltas");
     }
 
     // --- Cortes del rango: el filtro de fechas no puede fabricar anomalías ---
@@ -464,12 +464,12 @@ class HistorialAsistenciaTest extends PruebaIntegracion {
     }
 
     private static LocalDateTime momento(JsonNode valor) {
-        return LocalDateTime.parse(valor.asText());
+        return LocalDateTime.parse(valor.asString());
     }
 
     private static List<String> textos(JsonNode arreglo) {
         List<String> valores = new ArrayList<>();
-        arreglo.forEach(v -> valores.add(v.asText()));
+        arreglo.forEach(v -> valores.add(v.asString()));
         return valores;
     }
 

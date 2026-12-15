@@ -38,7 +38,7 @@ class AutenticacionTest extends PruebaIntegracion {
         crearUsuario("ana@sena.edu.co", "123456");
         MvcResult r = login("ana@sena.edu.co", CLAVE);
         assertThat(r.getResponse().getStatus()).isEqualTo(200);
-        assertThat(leer(r).get("token").asText()).isNotBlank();
+        assertThat(leer(r).get("token").asString()).isNotBlank();
     }
 
     @Test
@@ -46,7 +46,7 @@ class AutenticacionTest extends PruebaIntegracion {
         crearUsuario("ana@sena.edu.co", "123456");
         MvcResult existente = login("ana@sena.edu.co", "ContrasenaMala1");
         MvcResult inexistente = login("nadie@sena.edu.co", "ContrasenaMala1");
-        assertThat(leer(existente).get("mensaje").asText()).isEqualTo(leer(inexistente).get("mensaje").asText());
+        assertThat(leer(existente).get("mensaje").asString()).isEqualTo(leer(inexistente).get("mensaje").asString());
         assertThat(existente.getResponse().getStatus()).isEqualTo(inexistente.getResponse().getStatus());
     }
 

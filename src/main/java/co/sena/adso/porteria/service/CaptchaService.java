@@ -1,8 +1,8 @@
 package co.sena.adso.porteria.service;
 
 import co.sena.adso.porteria.exception.DatoInvalidoException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
@@ -81,9 +81,9 @@ public class CaptchaService {
         }
         try {
             JsonNode datos = json.readTree(Base64.getDecoder().decode(solucion));
-            String salt = datos.get("salt").asText();
-            String reto = datos.get("challenge").asText();
-            if (!iguales(datos.get("signature").asText(), firma(reto))
+            String salt = datos.get("salt").asString();
+            String reto = datos.get("challenge").asString();
+            if (!iguales(datos.get("signature").asString(), firma(reto))
                     || !iguales(sha256(salt + datos.get("number").asLong()), reto)) {
                 return false;
             }

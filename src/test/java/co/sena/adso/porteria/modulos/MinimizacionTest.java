@@ -135,7 +135,7 @@ class MinimizacionTest extends PruebaIntegracion {
         MvcResult r = mvc.perform(con(admin, get("/api/porteria/panel/exportar")))
                 .andExpect(status().isBadRequest()).andReturn();
         assertThat(r.getResponse().getContentType()).doesNotContain("text/csv");
-        assertThat(leer(r).get("mensaje").asText()).isNotBlank();
+        assertThat(leer(r).get("mensaje").asString()).isNotBlank();
         assertThat(exportaciones()).isZero();
     }
 

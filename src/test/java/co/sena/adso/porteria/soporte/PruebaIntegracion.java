@@ -9,8 +9,8 @@ import co.sena.adso.porteria.repository.RolRepository;
 import co.sena.adso.porteria.repository.UsuarioRepository;
 import co.sena.adso.porteria.service.CaptchaService;
 import co.sena.adso.porteria.service.CuentaService;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -25,7 +25,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.http.HttpHeaders;
@@ -36,8 +36,9 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 // Equivale a tests/conftest.py de Portería 2: base limpia, limitador en cero y ayudas para crear y entrar
 @SpringBootTest
@@ -49,7 +50,7 @@ public abstract class PruebaIntegracion {
 
     // Un solo PostgreSQL para toda la corrida; se arranca una vez y lo reutilizan todas las clases
     @ServiceConnection
-    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");
+    static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:16-alpine");
 
     static {
         POSTGRES.start();
@@ -172,10 +173,10 @@ public abstract class PruebaIntegracion {
                         .content(aJson(Map.of("identificador", identificador, "password", clave))))
                 .andReturn();
         assertThat(r.getResponse().getStatus()).as("login de prueba").isEqualTo(200);
-        return leer(r).get("token").asText();
+        return leer(r).get("token").asString();
     }
 
-    protected MockHttpServletRequestBuilder con(Sesion sesion, MockHttpServletRequestBuilder peticion) {
+    protected <B extends AbstractMockHttpServletRequestBuilder<B>> B con(Sesion sesion, B peticion) {
         return peticion.header(HttpHeaders.AUTHORIZATION, "Bearer " + sesion.token());
     }
 

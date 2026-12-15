@@ -10,7 +10,7 @@ import co.sena.adso.porteria.entity.Rol;
 import co.sena.adso.porteria.entity.Usuario;
 import co.sena.adso.porteria.soporte.Perfil;
 import co.sena.adso.porteria.soporte.PruebaIntegracion;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -46,10 +46,10 @@ class EscaneoPuertaTest extends PruebaIntegracion {
         JsonNode data = leer(r);
         assertThat(data.get("encontrado").asBoolean()).isTrue();
         assertThat(data.get("id").asLong()).isEqualTo(juan.getId());
-        assertThat(data.get("nombre").asText()).isEqualTo("Juan Perez");
-        assertThat(data.get("documento").asText()).isEqualTo("123123");
-        assertThat(data.get("tipo").asText()).isEqualTo("Usuario");
-        assertThat(data.get("estado").asText()).isEqualTo("Afuera");
+        assertThat(data.get("nombre").asString()).isEqualTo("Juan Perez");
+        assertThat(data.get("documento").asString()).isEqualTo("123123");
+        assertThat(data.get("tipo").asString()).isEqualTo("Usuario");
+        assertThat(data.get("estado").asString()).isEqualTo("Afuera");
     }
 
     @Test
