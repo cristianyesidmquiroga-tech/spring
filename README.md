@@ -5,16 +5,16 @@
 <details>
 <summary><b>Read this in English</b></summary>
 
-REST API for a training center access control system: digital ID cards, gate control, class attendance, messaging and support. Layered architecture (controller, service, repository, entity, dto) on Spring Boot 3 and Java 21, with PostgreSQL and versioned Flyway migrations. Front end: [`react`](https://github.com/cristianyesidmquiroga-tech/react). Flask version of the same system: [`porteria-2`](https://github.com/cristianyesidmquiroga-tech/porteria-2).
+REST API for a training center access control system: digital ID cards, gate control, class attendance, messaging and support. Layered architecture (controller, service, repository, entity, dto) on Spring Boot 4 and Java 21, with PostgreSQL and versioned Flyway migrations. Front end: [`react`](https://github.com/cristianyesidmquiroga-tech/react). Flask version of the same system: [`porteria-2`](https://github.com/cristianyesidmquiroga-tech/porteria-2).
 
 **At a glance**
 - 73 REST endpoints documented with OpenAPI (Swagger UI at `/swagger-ui.html`).
-- 7 Flyway migrations and 700+ JUnit 5 tests with Testcontainers and JaCoCo coverage, run on every push with GitHub Actions.
+- 7 Flyway migrations and 700+ JUnit 6 tests with Testcontainers and JaCoCo coverage, run on every push with GitHub Actions.
 - JWT authentication, permissions derived from role and position, email verification, password recovery, anti-bot challenge, rate limiting and an audit log.
 - Gate control endpoints for the scanner, visitor / vehicle / object passes, class attendance, email announcements and a support inbox.
 - Monthly Excel backup and bulk user import from Excel.
 
-**Stack:** Java 21, Spring Boot 3 (Web, Security, Data JPA, Validation, Mail, Actuator), PostgreSQL, Flyway, JJWT, springdoc-openapi, JUnit 5, Mockito, Testcontainers, JaCoCo, Maven.
+**Stack:** Java 21, Spring Boot 4 (Web, Security, Data JPA, Validation, Mail, Actuator), PostgreSQL, Flyway, JJWT, springdoc-openapi, JUnit 6, Mockito, Testcontainers, JaCoCo, Maven.
 
 **Quick start**
 
@@ -32,24 +32,24 @@ The full documentation, in Spanish, follows below.
 
 </details>
 
-API REST del sistema de control de acceso de un centro de formación: carnet digital, control de portería, asistencia a clase, mensajería y soporte. Arquitectura por capas (controller, service, repository, entity, dto) sobre Spring Boot 3 y Java 21, con PostgreSQL y migraciones versionadas con Flyway. El frontend está en [`react`](https://github.com/cristianyesidmquiroga-tech/react) y la versión en Flask del mismo sistema en [`porteria-2`](https://github.com/cristianyesidmquiroga-tech/porteria-2).
+API REST del sistema de control de acceso de un centro de formación: carnet digital, control de portería, asistencia a clase, mensajería y soporte. Arquitectura por capas (controller, service, repository, entity, dto) sobre Spring Boot 4 y Java 21, con PostgreSQL y migraciones versionadas con Flyway. El frontend está en [`react`](https://github.com/cristianyesidmquiroga-tech/react) y la versión en Flask del mismo sistema en [`porteria-2`](https://github.com/cristianyesidmquiroga-tech/porteria-2).
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Pruebas](https://img.shields.io/badge/pruebas-700%2B-1a7f37)
 
 ## En resumen
 
 - 73 endpoints REST documentados con OpenAPI (Swagger en `/swagger-ui.html`).
-- 7 migraciones Flyway y más de 700 pruebas con JUnit 5, Testcontainers (PostgreSQL 16 desechable) y cobertura JaCoCo, ejecutadas en cada push con GitHub Actions.
+- 7 migraciones Flyway y más de 700 pruebas con JUnit 6, Testcontainers (PostgreSQL 16 desechable) y cobertura JaCoCo, ejecutadas en cada push con GitHub Actions.
 - Autenticación JWT, permisos según rol y cargo, verificación de correo, recuperación de contraseña, desafío anti-bot, límite de peticiones y registro de auditoría.
 - Portería con endpoints para el escáner, pases de visitantes, vehículos y objetos, asistencia a clase, comunicados por correo y bandeja de soporte.
 - Respaldo mensual en Excel, importación masiva de usuarios desde Excel y fotos de perfil recodificadas sin metadatos.
 
 ## Stack
 
-Java 21, Spring Boot 3 (Web, Security, Data JPA, Validation, Mail, Actuator), PostgreSQL, Flyway, JJWT, springdoc-openapi, JUnit 5, Mockito, Testcontainers, JaCoCo y Maven.
+Java 21, Spring Boot 4 (Web, Security, Data JPA, Validation, Mail, Actuator), PostgreSQL, Flyway, JJWT, springdoc-openapi, JUnit 6, Mockito, Testcontainers, JaCoCo y Maven.
 
 ## Qué se necesita
 
@@ -209,7 +209,7 @@ Aprobar o rechazar una foto deja un mensaje automático en el hilo de la persona
 
 ## Pruebas
 
-Migradas una a una desde las pruebas pytest de Portería 2 a JUnit 5, con la misma división en carpetas
+Migradas una a una desde las pruebas pytest de Portería 2 a JUnit 6, con la misma división en carpetas
 (`modulos`, `roles`, `vistas`). La equivalencia completa está en `docs/PRUEBAS.md`. Necesitan Docker
 encendido (Testcontainers levanta un PostgreSQL 16 desechable) y GitHub Actions las corre en cada push.
 

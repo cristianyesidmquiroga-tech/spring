@@ -9,7 +9,7 @@ GitHub Actions las corre en cada push con `.github/workflows/pruebas.yml`.
 
 | Portería 2 (Python) | Este repositorio (Java) |
 |---|---|
-| pytest | JUnit 5 |
+| pytest | JUnit 6 |
 | `assert` | AssertJ (`assertThat`) |
 | `@pytest.mark.parametrize` | `@ParameterizedTest` con `@ValueSource`, `@CsvSource`, `@EnumSource` o `@MethodSource` |
 | fixtures y `conftest.py` | `soporte/PruebaIntegracion` y `roles/PruebaRol` |
