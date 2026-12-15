@@ -3,7 +3,7 @@
 Este documento relaciona una a una las funciones pytest de Portería 2 (Flask) con las pruebas JUnit de este repositorio.
 Para correrlas: `./mvnw verify` (necesita Docker, porque la base de pruebas es un PostgreSQL en Testcontainers).
 El informe de cobertura queda en `target/site/jacoco/index.html`.
-GitHub Actions las corre en cada push con `.github/workflows/pruebas.yml`.
+GitHub Actions las corre en cada pull request con `.github/workflows/pruebas.yml`.
 
 ## Herramientas
 
